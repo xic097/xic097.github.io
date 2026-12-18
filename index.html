@@ -108,7 +108,7 @@ dialog .note{background:var(--surface);padding:14px;font-size:13px;margin-top:22
 <section id="work" class="section">
 <div class="section-head"><h2>Selected work</h2><span class="small">Art &amp; design</span></div>
 <div class="projects">
-<button type="button" class="project" data-project="messages" aria-haspopup="dialog">
+<button type="button" class="project" onclick="window.location.href='between-messages.html'">
 <div class="art pixel-art" id="messages-art"><div class="art-content"><canvas id="pixel-canvas" aria-hidden="true"></canvas></div><div class="art-caption" id="messages-label">Illustrative preview</div></div>
 <div class="card-info"><div><h3 class="project-name">Between Messages</h3><p class="project-meta">Generative art · Visual storytelling</p></div><span class="round-arrow" aria-hidden="true">↗</span></div>
 </button>
@@ -151,7 +151,7 @@ const PROFILE = {
   linkedin: "",
   github: "",
   resume: "",
-  messagesCover: ""
+  messagesCover: "between-messages-cover.png"
 };
 
 const PROJECTS = {

@@ -65,6 +65,7 @@ h2{font-size:38px;letter-spacing:-.055em;line-height:1.1;margin:0;font-family:Ge
 .project-meta{font-size:13px;color:var(--muted);margin:0}
 .round-arrow{display:grid;place-items:center;width:35px;height:35px;min-width:35px;border:1px solid var(--line);border-radius:50%;font-size:18px;transition:background .2s,color .2s}
 .project:hover .round-arrow{background:var(--text);color:var(--bg)}
+.growth-art{background:#251d1d}.growth-art:after{box-shadow:none}.growth-art .art-content{position:absolute;inset:0}.growth-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}.growth-name{display:inline-block;transform:rotate(180deg);transform-origin:center}
 .about-grid{display:grid;grid-template-columns:1fr 1.22fr;gap:75px}
 .about-copy{font-size:20px;line-height:1.6;letter-spacing:-.025em;margin:2px 0 25px}
 .fact-list{border-top:1px solid var(--line)}
@@ -106,7 +107,7 @@ dialog .note{background:var(--surface);padding:14px;font-size:13px;margin-top:22
 <div><p class="intro">Hi, I'm <span data-name>Your Name</span>. I'm interested in the intersection of cognition, art, and thoughtful digital experiences.</p><div class="actions"><a class="btn" href="#work">Explore my work <span class="arrow" aria-hidden="true">↘</span></a><a class="btn secondary" href="#about">About me</a></div></div>
 </section>
 <section id="work" class="section">
-<div class="section-head"><h2>Selected work</h2><span class="small">Art &amp; design</span></div>
+<div class="section-head"><h2>Selected work</h2><span class="small">UX, research &amp; creative technology</span></div>
 <div class="projects">
 <button type="button" class="project" onclick="window.location.href='between-messages.html'">
 <div class="art pixel-art" id="messages-art"><div class="art-content"><canvas id="pixel-canvas" aria-hidden="true"></canvas></div><div class="art-caption" id="messages-label">Illustrative preview</div></div>
@@ -141,6 +142,15 @@ dialog .note{background:var(--surface);padding:14px;font-size:13px;margin-top:22
     <span class="round-arrow">↗</span>
   </div>
 </a>
+<a class="project" href="./growth.html" aria-label="View Growth, interactive installation">
+  <div class="art growth-art">
+    <div class="art-content"><img src="growth-cover.jpg" alt="Red hands emerging from soil inside an interactive sculptural installation"></div>
+  </div>
+  <div class="card-info">
+    <div><h3 class="project-name" aria-label="Growth"><span class="growth-name" aria-hidden="true">Growth</span></h3><p class="project-meta">Interactive installation · Arduino · 3D printing</p></div>
+    <span class="round-arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
 </div>
 </section>
 <section id="about" class="section">
@@ -168,7 +178,7 @@ dialog .note{background:var(--surface);padding:14px;font-size:13px;margin-top:22
    ========================================================= */
 const PROFILE = {
   name: "Abby Chen",
-  school: "UCSanDiego · Visual Art & Cognitive Science",
+  school: "UC San Diego · Double major in Visual Art & Cognitive Science",
   location: "La Jolla, CA",
   interests: "Digital Art, Creative Coding, and Interactive Media",
   bio: "I am an aspiring UX designer interested in understanding human behavior and creating intuitive, accessible, and engaging digital experiences through research, creativity, and design.",

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Growth — an Arduino-powered interactive installation about growth, decay, and renewal by Abby Chen.">
+<title>Growth — Abby Chen</title>
+<style>
+:root{--bg:#f8f7f3;--ink:#24231f;--muted:#626158;--line:#dddad1;--surface:#eeece5;--accent:#525f45;--top:rgba(248,247,243,.94)}
+:root[data-theme=dark]{--bg:#171916;--ink:#f2f0e8;--muted:#b0b2a7;--line:#373b33;--surface:#24271f;--accent:#b3cb9e;--top:rgba(23,25,22,.94)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{max-width:1180px;padding:0 38px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--top);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:72px;display:flex;align-items:center;gap:25px}.back{font-weight:700;font-size:14px;white-space:nowrap}.navlinks{margin-left:auto;display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover,.back:hover{color:var(--accent)}
+.theme{margin-left:auto;flex:none;width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:none;font-size:18px}.navlinks+.theme{margin-left:0}
+.hero{display:grid;grid-template-columns:1fr .95fr;gap:clamp(30px,6vw,85px);align-items:center;padding:68px 0}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(72px,11.5vw,150px);line-height:.95;margin:0 0 30px}.inverted{display:inline-block;transform:rotate(180deg);transform-origin:center;white-space:nowrap}h2{font-size:clamp(37px,5vw,61px)}
+.lead{font-size:clamp(21px,2.3vw,30px);letter-spacing:-.03em;line-height:1.4;margin:0 0 14px;max-width:23ch}
+.description{color:var(--muted);font-size:16px;max-width:48ch;margin:0 0 28px}
+.button{border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:12px 20px;display:inline-flex;gap:14px;font-size:14px;font-weight:650;align-items:center}
+.hero-image{margin:0;background:#251d1d}.hero-image img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}.hero-image figcaption{color:#e8ded8;padding:10px 14px;font-size:12px}
+.facts{margin:0 0 4px;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0}
+.facts div{padding:21px 20px}.facts div:first-child{padding-left:0}.facts div+div{border-left:1px solid var(--line)}dt{color:var(--muted);font-size:12px;margin-bottom:4px}dd{margin:0;font-weight:600;font-size:14px}
+section.content{padding:64px 0;border-bottom:1px solid var(--line)}.split{display:grid;grid-template-columns:1fr 1.25fr;gap:52px;align-items:start}.prose{font-size:18px;color:var(--muted);line-height:1.7}.prose p{margin:0 0 14px}.prose p:last-child{margin:0}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}.demo .player{background:#181516;display:flex;justify-content:center;align-items:center;min-height:0;margin:0}.player video{max-width:100%;width:auto;display:block;height:clamp(380px,53vw,650px);background:#141112}.demo-copy{display:flex;flex-direction:column;justify-content:center;padding:18px 12px 18px 0}.demo-copy h2{margin-bottom:16px}.demo-copy p{font-size:17px;color:var(--muted);margin:0 0 20px}
+.system{display:grid;gap:12px;margin-top:8px}.item{border-top:1px solid var(--line);padding:13px 0 0;display:grid;grid-template-columns:32px 1fr;gap:10px}.item i{font-style:normal;color:var(--accent);font-size:12px;font-weight:700}.item strong{display:block;font-size:16px}.item span{font-size:14px;color:var(--muted);display:block}
+.head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:24px}.head p{max-width:45ch;margin:0;color:var(--muted)}
+.process{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}.process figure,.detail figure{margin:0;min-width:0}.process img{width:100%;display:block;height:clamp(240px,34vw,400px);object-fit:contain;background:#282625}.process figure:nth-child(2) img{object-fit:cover;object-position:50% 52%}.detail{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:21px}.detail img{width:100%;height:clamp(200px,37vw,420px);object-fit:contain;background:#252323;display:block}
+figcaption{padding:10px 0;color:var(--muted);font-size:13px}figcaption strong{display:block;color:var(--ink);font-size:15px}
+footer{padding:26px 0;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:18px;align-items:center}
+@media(max-width:800px){.wrap{padding:0 24px}.hero{padding:46px 0;gap:28px}h1{font-size:clamp(64px,13vw,115px)}.split{gap:24px}.demo{gap:24px}}
+@media(max-width:620px){.wrap{padding:0 18px}nav{height:62px;gap:10px}.navlinks{display:none}.navlinks+.theme{margin-left:auto}.hero,.demo,.split,.process,.detail{grid-template-columns:1fr}.hero{padding:42px 0}.hero-image img{aspect-ratio:4/5}.facts{grid-template-columns:1fr}.facts div{padding:13px 0!important;border:0!important}.facts div+div{border-top:1px solid var(--line)!important}section.content{padding:42px 0}.head{display:block}.head p{margin-top:12px}.demo-copy{padding:0}.player video{max-height:570px;height:auto;width:100%}.process img,.detail img{height:auto;max-height:480px}.process figure:nth-child(2) img{object-fit:contain}.footer-row{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Project navigation"><a class="back" href="./index.html#work">← All projects</a><div class="navlinks"><a href="#concept">Concept</a><a href="#interaction">Interaction</a><a href="#process">Process</a></div><button class="theme" id="theme" aria-label="Switch color theme" type="button">☾</button></nav></header>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <p class="eyebrow">Interactive installation · Physical computing</p>
+    <h1 aria-label="Growth"><span class="inverted" aria-hidden="true">Growth</span></h1>
+    <p class="lead">What if growth and decay were two parts of the same cycle?</p>
+    <p class="description">An interactive installation combining 3D-printed human forms, soil, withered seeds and Arduino-powered sensory feedback. A viewer's presence turns quiet observation into a physical encounter.</p>
+    <a class="button" href="#interaction">Watch the installation <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="hero-image"><img src="growth-cover.jpg" alt="Red 3D-printed arms rising through soil and withered plants inside a transparent enclosure, with the ultrasonic distance sensor visible at the base."><figcaption>Final installation · original project photograph</figcaption></figure>
+</div>
+<dl class="facts">
+  <div><dt>Discipline</dt><dd>Interaction design / physical prototyping</dd></div>
+  <div><dt>Tools</dt><dd>Arduino, 3D modeling, 3D printing</dd></div>
+  <div><dt>Materials</dt><dd>Printed forms, soil, seeds, clear enclosure</dd></div>
+</dl>
+<section class="content split" id="concept">
+  <h2>Life and decay.</h2>
+  <div class="prose"><p>The title turns the word itself upside down. That reversal reflects the piece's central idea: growth is not necessarily a straight line toward progress. Endings and beginnings can coexist within the same environment.</p><p>Human hands reach upward through soil and withered seeds. The artificial red forms contrast with organic material that has already begun to decay, evoking an uneasy coexistence of aspiration, mortality, and renewal. The transparent enclosure lets the viewer observe this small world while keeping it physically separate.</p></div>
+</section>
+<section class="content demo" id="interaction">
+  <figure class="player"><video controls playsinline preload="metadata" poster="growth-display.jpg" aria-label="Original video demonstration of the Growth installation"><source src="growth-demo.mp4" type="video/mp4">Your browser cannot play this video. <a href="growth-demo.mp4">Open the video.</a></video></figure>
+  <div class="demo-copy"><h2>Presence becomes input.</h2><p>The work is not only an object to look at. Arduino connects the distance sensor and electronic feedback, allowing the installation to respond when a viewer moves closer. The buzzer turns proximity into sound; the LCD adds a visual layer of feedback.</p>
+    <div class="system">
+      <div class="item"><i>01</i><div><strong>Sense</strong><span>A distance sensor detects the viewer approaching.</span></div></div>
+      <div class="item"><i>02</i><div><strong>Process</strong><span>Arduino processes the proximity input.</span></div></div>
+      <div class="item"><i>03</i><div><strong>Respond</strong><span>A nearby viewer triggers the buzzer; the LCD provides an illuminated text interface.</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="content" id="process">
+  <div class="head"><h2>From model to object.</h2><p>The design moved from a digital 3D composition to fabricated parts, physical assembly, and electronic interaction.</p></div>
+  <div class="process">
+    <figure><img loading="lazy" src="growth-model.jpg" alt="Original 3D model of multiple raised hands emerging from a rectangular base with an opening for the display."><figcaption><strong>3D modeling</strong>Digital arrangement of hands and the base.</figcaption></figure>
+    <figure><img loading="lazy" src="growth-print.jpg" alt="Original Prusa MINI 3D printer printing the red base."><figcaption><strong>Digital fabrication</strong>Printing the enclosure base on the Prusa MINI.</figcaption></figure>
+  </div>
+  <div class="detail">
+    <figure><img loading="lazy" src="growth-model-early.jpg" alt="Alternate view of the digital 3D model showing the enclosure and emerging arm forms."><figcaption><strong>Model exploration</strong>An alternate view of the initial composition.</figcaption></figure>
+    <figure><img loading="lazy" src="growth-display.jpg" alt="Completed installation in low light with a blue illuminated LCD display."><figcaption><strong>Integrated prototype</strong>The finished object with its electronic display.</figcaption></figure>
+  </div>
+</section>
+<section class="content split">
+  <h2>Designing beyond a screen.</h2>
+  <div class="prose"><p>This project explores how an experience can be shaped through physical form, material contrast, proximity, sound and visual feedback. The viewer's movement becomes an input, while the installation's response gives that movement meaning.</p><p>It also connects conceptual design to practical prototyping: modeling a form, fabricating parts, assembling components and combining them into a responsive object.</p></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>Abby Chen · Growth</span><a class="back" href="./index.html#work">Back to selected work ↗</a></div></footer>
+<script>
+const theme=document.getElementById("theme"), root=document.documentElement;
+let mode="light";try{mode=localStorage.getItem("portfolio-theme")||"light"}catch(e){}
+function apply(){root.dataset.theme=mode;theme.textContent=mode==="dark"?"☀":"☾";theme.setAttribute("aria-label",mode==="dark"?"Switch to light mode":"Switch to dark mode");theme.setAttribute("aria-pressed",String(mode==="dark"))}
+apply();theme.addEventListener("click",()=>{mode=mode==="dark"?"light":"dark";apply();try{localStorage.setItem("portfolio-theme",mode)}catch(e){}});
+</script>
+</body>
+</html>
